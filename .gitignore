@@ -1,0 +1,27 @@
+# secrets
+.env
+# raw API downloads (large; regenerate with step3_download.py) and caches
+data/raw/
+data/report_cache/
+data/processed/
+data/abilities*.json
+step3_log.txt
+__pycache__/
+*.pyc
+# large model checkpoints / per-sample predictions
+results/*.pt
+results/pred_*.npy
+results/lgbm*.txt
+!results/lgbm_importance.txt
+!results/lgbm_rankw_b0.25_importance.txt
+# course documents
+*.docx
+.DS_Store
+# other classes' downloads and generated per-class data
+data/raw_*/
+data/rankings*/
+data/manifest*.csv
+data/generic/
+step3_log_*.txt
+# local backup of the code before the style rewrite
+_old_code/

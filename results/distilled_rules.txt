@@ -1,0 +1,43 @@
+|--- since_fire_blast <= 5.96
+|   |--- buff_heating_up_stacks <= 2.50
+|   |   |--- ab_stacks <= 1.50
+|   |   |   |--- prev1 <= 4.50
+|   |   |   |   |--- class: Arcane Blast
+|   |   |   |--- prev1 >  4.50
+|   |   |   |   |--- class: Arcane Blast
+|   |   |--- ab_stacks >  1.50
+|   |   |   |--- since_arcane_blast <= 3.98
+|   |   |   |   |--- class: Arcane Missiles
+|   |   |   |--- since_arcane_blast >  3.98
+|   |   |   |   |--- class: Arcane Blast
+|   |--- buff_heating_up_stacks >  2.50
+|   |   |--- since_fire_blast <= 1.87
+|   |   |   |--- mana_pct <= 0.14
+|   |   |   |   |--- class: Pyroblast
+|   |   |   |--- mana_pct >  0.14
+|   |   |   |   |--- class: Pyroblast
+|   |   |--- since_fire_blast >  1.87
+|   |   |   |--- since_fire_blast <= 2.03
+|   |   |   |   |--- class: Arcane Missiles
+|   |   |   |--- since_fire_blast >  2.03
+|   |   |   |   |--- class: Pyroblast
+|--- since_fire_blast >  5.96
+|   |--- since_arcane_explosion <= 2.78
+|   |   |--- since_arcane_explosion <= 1.65
+|   |   |   |--- since_arcane_explosion <= 1.46
+|   |   |   |   |--- class: Arcane Explosion
+|   |   |   |--- since_arcane_explosion >  1.46
+|   |   |   |   |--- class: Arcane Explosion
+|   |   |--- since_arcane_explosion >  1.65
+|   |   |   |--- class: Arcane Explosion
+|   |--- since_arcane_explosion >  2.78
+|   |   |--- since_fire_blast <= 18.10
+|   |   |   |--- prev1 <= 8.50
+|   |   |   |   |--- class: Fire Blast
+|   |   |   |--- prev1 >  8.50
+|   |   |   |   |--- class: Remove Curse
+|   |   |--- since_fire_blast >  18.10
+|   |   |   |--- prev1 <= -0.50
+|   |   |   |   |--- class: Fire Blast
+|   |   |   |--- prev1 >  -0.50
+|   |   |   |   |--- class: Arcane Blast

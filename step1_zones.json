@@ -1,0 +1,119 @@
+{
+  "data": {
+    "rateLimitData": {
+      "limitPerHour": 1000,
+      "pointsSpentThisHour": 13,
+      "pointsResetIn": 3562
+    },
+    "worldData": {
+      "zones": [
+        {
+          "id": 3003,
+          "name": "Barrow Deeps",
+          "encounters": [
+            {
+              "id": 3489,
+              "name": "Khalith the Dreadspinner"
+            },
+            {
+              "id": 3486,
+              "name": "Elder Tangleclaw"
+            },
+            {
+              "id": 3491,
+              "name": "Chillhowl"
+            },
+            {
+              "id": 3483,
+              "name": "Well of Sorrow"
+            },
+            {
+              "id": 3485,
+              "name": "Ravus and Darlissa"
+            },
+            {
+              "id": 3487,
+              "name": "Del'lynar Songwood"
+            },
+            {
+              "id": 3484,
+              "name": "Amethrax"
+            },
+            {
+              "id": 3490,
+              "name": "Sonya Darkhollow"
+            }
+          ]
+        },
+        {
+          "id": 3002,
+          "name": "Hyjal Summit",
+          "encounters": [
+            {
+              "id": 3337,
+              "name": "Bandalar, Summit Guardian"
+            },
+            {
+              "id": 3338,
+              "name": "Old Gloomlurker"
+            },
+            {
+              "id": 3345,
+              "name": "Gharalis the Abyssal"
+            },
+            {
+              "id": 3346,
+              "name": "Kathris the Haunted"
+            },
+            {
+              "id": 3341,
+              "name": "Anara Chillwind"
+            },
+            {
+              "id": 3342,
+              "name": "Elder Minderel"
+            },
+            {
+              "id": 3343,
+              "name": "Tracker Stillwind"
+            },
+            {
+              "id": 3344,
+              "name": "Ancient of Decay"
+            },
+            {
+              "id": 3340,
+              "name": "Sylvestris Dusksong"
+            },
+            {
+              "id": 3347,
+              "name": "Council of Thorns"
+            },
+            {
+              "id": 3348,
+              "name": "Nythus the Dreambound"
+            },
+            {
+              "id": 3339,
+              "name": "Time-Lost Battalion"
+            },
+            {
+              "id": 3349,
+              "name": "The Wild King"
+            }
+          ]
+        },
+        {
+          "id": 3001,
+          "name": "Onyxia",
+          "encounters": [
+            {
+              "id": 251084,
+              "name": "Onyxia"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

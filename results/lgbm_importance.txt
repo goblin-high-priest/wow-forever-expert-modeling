@@ -1,0 +1,20 @@
+since_fire_blast	177307
+since_last_decision	128624
+buff_heating_up_stacks	86013
+since_arcane_explosion	68017
+since_arcane_wrath	67416
+since_arcane_blast	48690
+since_remove_curse	48122
+prev1_Arcane Explosion	42870
+since_arcane_missiles	34088
+since_shoot	30814
+since_fireball	29628
+buff_heating_up_age	26265
+since_pyroblast	25275
+t_since_pull	24656
+since_scorch	21339
+mana_k	20523
+boss_hp_pct	18227
+mana_pct	17351
+ab_age	16818
+since_frostbolt	16059

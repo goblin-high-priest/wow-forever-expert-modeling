@@ -1,0 +1,762 @@
+{
+  "A_raid_rankings": [
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Khalith the Dreadspinner",
+      "encounter_id": 3489,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Elder Tangleclaw",
+      "encounter_id": 3486,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Chillhowl",
+      "encounter_id": 3491,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Well of Sorrow",
+      "encounter_id": 3483,
+      "on_page1": 86,
+      "has_more": false,
+      "count": 86
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Ravus and Darlissa",
+      "encounter_id": 3485,
+      "on_page1": 0,
+      "has_more": false,
+      "count": 0
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Del'lynar Songwood",
+      "encounter_id": 3487,
+      "on_page1": 0,
+      "has_more": false,
+      "count": 0
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Amethrax",
+      "encounter_id": 3484,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Barrow Deeps",
+      "encounter": "Sonya Darkhollow",
+      "encounter_id": 3490,
+      "on_page1": 0,
+      "has_more": false,
+      "count": 0
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Bandalar, Summit Guardian",
+      "encounter_id": 3337,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Old Gloomlurker",
+      "encounter_id": 3338,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Gharalis the Abyssal",
+      "encounter_id": 3345,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Kathris the Haunted",
+      "encounter_id": 3346,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Anara Chillwind",
+      "encounter_id": 3341,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Elder Minderel",
+      "encounter_id": 3342,
+      "on_page1": 55,
+      "has_more": false,
+      "count": 55
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Tracker Stillwind",
+      "encounter_id": 3343,
+      "on_page1": 33,
+      "has_more": false,
+      "count": 33
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Ancient of Decay",
+      "encounter_id": 3344,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Sylvestris Dusksong",
+      "encounter_id": 3340,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Council of Thorns",
+      "encounter_id": 3347,
+      "on_page1": 11,
+      "has_more": false,
+      "count": 11
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Nythus the Dreambound",
+      "encounter_id": 3348,
+      "on_page1": 7,
+      "has_more": false,
+      "count": 7
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "Time-Lost Battalion",
+      "encounter_id": 3339,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    },
+    {
+      "zone": "Hyjal Summit",
+      "encounter": "The Wild King",
+      "encounter_id": 3349,
+      "on_page1": 3,
+      "has_more": false,
+      "count": 3
+    },
+    {
+      "zone": "Onyxia",
+      "encounter": "Onyxia",
+      "encounter_id": 251084,
+      "on_page1": 100,
+      "has_more": true,
+      "count": 100
+    }
+  ],
+  "A_spec_distribution": {
+    "Arcane": 1142,
+    "Fire": 268,
+    "Frost": 85
+  },
+  "B_guild_reports": {
+    "guilds_checked": [
+      {
+        "guild": "Progress",
+        "total_reports": 2,
+        "listed": 2,
+        "no_zone": 0
+      },
+      {
+        "guild": "Zenith",
+        "total_reports": 1,
+        "listed": 1,
+        "no_zone": 0
+      },
+      {
+        "guild": "Eternal",
+        "total_reports": 3,
+        "listed": 3,
+        "no_zone": 0
+      }
+    ],
+    "non_raid_reports": 0,
+    "raid_reports": 6,
+    "boss_names_in_non_raid": {}
+  },
+  "C_reports_by_time": {
+    "works": true,
+    "total": -1,
+    "listed": 25,
+    "no_zone": 12
+  },
+  "D_samples": {
+    "raid": {
+      "report": "hGb327PxKAYdQW8D",
+      "fight": "Khalith the Dreadspinner",
+      "duration_s": 170.697,
+      "n_mages": 1,
+      "n_events": 170,
+      "event_types": {
+        "cast": 118,
+        "begincast": 52
+      },
+      "top_abilities": [
+        [
+          10274,
+          29
+        ],
+        [
+          10199,
+          26
+        ],
+        [
+          1239700,
+          21
+        ],
+        [
+          18809,
+          12
+        ],
+        [
+          1326082,
+          10
+        ],
+        [
+          400589,
+          7
+        ],
+        [
+          1259817,
+          2
+        ],
+        [
+          1302309,
+          2
+        ],
+        [
+          12042,
+          1
+        ],
+        [
+          1291101,
+          1
+        ],
+        [
+          12043,
+          1
+        ],
+        [
+          10058,
+          1
+        ],
+        [
+          1953,
+          1
+        ],
+        [
+          18385,
+          1
+        ],
+        [
+          17531,
+          1
+        ]
+      ],
+      "has_resources": true,
+      "first_events": [
+        {
+          "timestamp": 1709379,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 18809,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 8130,
+              "max": 8130,
+              "type": 0,
+              "cost": 440
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -30052,
+          "y": 118377,
+          "facing": -160,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1709731,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 10199,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 7704,
+              "max": 8130,
+              "type": 0,
+              "cost": 340
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -30052,
+          "y": 118377,
+          "facing": -160,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1711231,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1239700,
+          "fight": 2
+        },
+        {
+          "timestamp": 1712731,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 1239700,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 7527,
+              "max": 8130,
+              "type": 0,
+              "cost": 182
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29552,
+          "y": 118399,
+          "facing": -776,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1712731,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1239700,
+          "fight": 2
+        },
+        {
+          "timestamp": 1714247,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 1239700,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 7412,
+              "max": 8130,
+              "type": 0,
+              "cost": 182
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29552,
+          "y": 118399,
+          "facing": -754,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1714248,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1239700,
+          "fight": 2
+        },
+        {
+          "timestamp": 1715741,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 1239700,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 7151,
+              "max": 8130,
+              "type": 0,
+              "cost": 182
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29552,
+          "y": 118399,
+          "facing": -735,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1715742,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 10199,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 6605,
+              "max": 8130,
+              "type": 0,
+              "cost": 340
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29552,
+          "y": 118399,
+          "facing": -735,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1716069,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 12042,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 6280,
+              "max": 8130,
+              "type": 0
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29527,
+          "y": 118440,
+          "facing": -733,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1716069,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1259817,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 6280,
+              "max": 8130,
+              "type": 0
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29527,
+          "y": 118440,
+          "facing": -733,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1716069,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1291101,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 6280,
+              "max": 8130,
+              "type": 0
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29527,
+          "y": 118440,
+          "facing": -733,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1717228,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 18809,
+          "fight": 2
+        },
+        {
+          "timestamp": 1718741,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 18809,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 6398,
+              "max": 8130,
+              "type": 0,
+              "cost": 440
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29283,
+          "y": 118776,
+          "facing": -722,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1719122,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 12043,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 5900,
+              "max": 8130,
+              "type": 0
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -29220,
+          "y": 118868,
+          "facing": -729,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1720299,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1326082,
+          "fight": 2
+        },
+        {
+          "timestamp": 1720299,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 1326082,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 5953,
+              "max": 8130,
+              "type": 0,
+              "cost": 395
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -28781,
+          "y": 119561,
+          "facing": -732,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1721746,
+          "type": "begincast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1302309,
+          "fight": 2
+        },
+        {
+          "timestamp": 1722253,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": -1,
+          "abilityGameID": 1302309,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 5554,
+              "max": 8130,
+              "type": 0
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -28962,
+          "y": 120355,
+          "facing": -735,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        },
+        {
+          "timestamp": 1722425,
+          "type": "cast",
+          "sourceID": 7,
+          "targetID": 12,
+          "abilityGameID": 10199,
+          "fight": 2,
+          "resourceActor": 1,
+          "classResources": [
+            {
+              "amount": 5561,
+              "max": 8130,
+              "type": 0,
+              "cost": 340
+            }
+          ],
+          "hitPoints": 5510,
+          "maxHitPoints": 5510,
+          "attackPower": 552,
+          "spellPower": 620,
+          "armor": 1370,
+          "absorb": 0,
+          "x": -28962,
+          "y": 120355,
+          "facing": -750,
+          "mapID": 0,
+          "versatility": 0,
+          "avoidance": 0,
+          "itemLevel": 62
+        }
+      ]
+    }
+  },
+  "rate_limit_after": {
+    "limitPerHour": 1000,
+    "pointsSpentThisHour": 75.42,
+    "pointsResetIn": 2865
+  }
+}
