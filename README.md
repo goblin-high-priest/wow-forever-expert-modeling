@@ -65,11 +65,11 @@ python3 step4_build_dataset.py && python3 step4_build_dataset.py --merge
 python3 step5_baselines.py && python3 step5_lgbm.py --weight none
 python3 step5_lgbm.py --weight rank --beta 0.25 && python3 step5_lgbm.py --weight rank --beta 0.1
 python3 step5_awr.py --beta 1.0
-python3 step5_nn.py --model gru --epochs 40 && python3 step5_nn.py --model gru --eval
-python3 step5_nn.py --model mlp --epochs 40 && python3 step5_nn.py --model mlp --eval
+python3 step5_nn.py --model gru --epochs 40 --max_total 40 && python3 step5_nn.py --model gru --eval
+python3 step5_nn.py --model mlp --epochs 40 --max_total 40 && python3 step5_nn.py --model mlp --eval
 python3 step6_ablation.py && python3 step6_analysis.py
 # cross-class experiment
-python3 step3_all_classes.py         # ~8 more classes x 480 fights
+python3 step3_all_classes.py --parallel 1   # ~8 more classes x 480 fights (one at a time avoids write conflicts)
 for c in mage_arcane warrior_fury warlock_affliction rogue_subtlety hunter_marksmanship \
          priest_shadow shaman_enhancement druid_balance paladin_retribution; do
   python3 step7_generic.py --cls $c --stage all --max-seconds 100000 && python3 step7_generic.py --cls $c --stage train
@@ -81,3 +81,12 @@ Raw API downloads are not redistributed (see `DATA_CARD.md`); the anonymized pro
 `release/samples_anonymized.csv.gz`. Without the raw data you can start from step 5: when
 `data/processed/samples.pkl` does not exist, `common.load()` reads the released CSV instead and uses the same
 player split (LightGBM results are identical; `seq_dt` is rounded to 0.01 s in the CSV).
+
+Notes on reproducibility:
+- Keep `results/split_players.json`: it defines the player split used for every reported number. Do not delete
+  it: a new split would be created (and with the released CSV the samples would not be assigned correctly).
+- The reported MLP / GRU numbers come from training that was split over several shorter runs (each run resumes from
+  the checkpoint and re-seeds the shuffling), with at most 40 epochs and early stopping (the GRU stopped at epoch 22,
+  the MLP ran 40 epochs). One long run gives slightly different numbers (within about 1 point in our checks), and neural network
+  results may also vary slightly across hardware and software versions; the model ranking does not change.
+- LightGBM, the baselines and the analysis are deterministic and reproduce the reported numbers exactly.
