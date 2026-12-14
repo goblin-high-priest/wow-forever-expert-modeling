@@ -60,6 +60,7 @@ def build_arrays():
     )
 
 
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)  # data/processed/ is not in the repository
 if not os.path.exists(CACHE):
     start_time = time.time()
     build_arrays()

@@ -25,3 +25,9 @@ data/generic/
 step3_log_*.txt
 # local backup of the code before the style rewrite
 _old_code/
+# slides for the video (kept locally, not part of the code repository)
+*.pptx
+*.key
+*.m4v
+*.mov
+*.mp4

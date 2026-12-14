@@ -48,7 +48,8 @@ advantage = reward - value
 advantage = advantage / advantage.std()
 weights = np.clip(np.exp(advantage / args.beta), 0, 20)
 
-r2 = 1 - np.var(reward - value) / np.var(reward)
+# R^2 of the cross-fitted value function: 1 - SSE / total sum of squares
+r2 = 1 - np.sum((reward - value) ** 2) / np.sum((reward - reward.mean()) ** 2)
 print(f"Value function R^2 = {r2:.3f}")
 print(f"Weights: mean = {weights.mean():.2f}, median = {np.median(weights):.2f}, max = {weights.max():.1f}")
 

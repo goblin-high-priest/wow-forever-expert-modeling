@@ -24,8 +24,8 @@ MODELS = [
     ("rules", "Hand-written rules"),
     ("markov", "Markov (prev 2)"),
     ("logreg", "Logistic regression"),
-    ("nn_mlp", "MLP (state only)"),
-    ("nn_gru", "GRU (state + sequence)"),
+    ("nn_mlp", "MLP (no sequence)"),
+    ("nn_gru", "GRU (+ last 20 actions)"),
     ("lgbm", "LightGBM"),
     ("lgbm_rankw_b0.25", "LightGBM, rank-weighted"),
     ("lgbm_awr_b1.0", "LightGBM + AWR"),
@@ -261,6 +261,61 @@ report["distilled_tree_testA_top1"] = tree_acc
 
 print(f"\nDepth-4 decision tree (copying LightGBM), Test A top1 = {tree_acc:.3f}")
 print(rules_text[:2500])
+
+
+# 9. A closer look at Missile Barrage (Test A)
+label_index = {name: i for i, name in enumerate(LABELS)}
+missiles = label_index["Arcane Missiles"]
+barrage = situations["Missile Barrage active"]
+y_barrage = y_true["testA"][barrage]
+rules_barrage = preds["testA"]["rules"][barrage].argmax(1)
+rules_hits = rules_barrage == y_barrage
+report["missile_barrage"] = {
+    "n": int(barrage.sum()),
+    "expert_chose_arcane_missiles": int((y_barrage == missiles).sum()),
+    "rules_predicted_arcane_missiles": int((rules_barrage == missiles).sum()),
+    "rules_correct": int(rules_hits.sum()),
+    "rules_correct_by_label": {LABELS[k]: int((rules_hits & (y_barrage == k)).sum()) for k in np.unique(y_barrage[rules_hits])},
+    "expert_choices": {LABELS[k]: int((y_barrage == k).sum()) for k in np.unique(y_barrage)},
+}
+print("\nMissile Barrage active (Test A):", report["missile_barrage"])
+
+
+# 10. Top vs mid players for every model (Test A)
+is_top = (test_a["group"] == "top").to_numpy()
+top_vs_mid = {}
+for key, model_name in MODELS:
+    correct = preds["testA"][key].argmax(1) == y_true["testA"]
+    top_vs_mid[model_name] = {"top": float(correct[is_top].mean()), "mid": float(correct[~is_top].mean())}
+report["top_vs_mid_all_models"] = top_vs_mid
+print("\nTop vs mid players (Test A top1):")
+for model_name, values in top_vs_mid.items():
+    print(f"  {model_name:<26} top = {values['top']:.3f}, mid = {values['mid']:.3f}")
+
+
+# 11. Robustness: remove test samples that overlap with the training data in some way
+#   Test A: other players' data from the same raid fight (same report + fight ID) is in train
+#   Test B: the player also appears in train (on other bosses)
+train_raid_fights = set(train_df["raid_id"])
+train_players = set(train_df["player"])
+overlap = {
+    "testA": test_dfs["testA"]["raid_id"].isin(train_raid_fights).to_numpy(),
+    "testB": test_dfs["testB"]["player"].isin(train_players).to_numpy(),
+}
+robustness = {}
+for split in TEST_SPLITS:
+    keep = ~overlap[split]
+    correct = preds[split]["lgbm"].argmax(1) == y_true[split]
+    removed_fights = test_dfs[split]["fight_key"][overlap[split]]
+    robustness[split] = {
+        "removed_samples": int(overlap[split].sum()),
+        "removed_fights": int(removed_fights.nunique()),
+        "removed_players": int(test_dfs[split]["player"][overlap[split]].nunique()),
+        "lgbm_top1_all": float(correct.mean()),
+        "lgbm_top1_without_overlap": float(correct[keep].mean()),
+    }
+report["robustness"] = robustness
+print("\nRobustness (LightGBM top1 without overlapping samples):", robustness)
 
 json.dump(report, open(os.path.join(RESULTS, "analysis.json"), "w"), indent=1, default=float)
 print("\nFigures saved to results/figures/")

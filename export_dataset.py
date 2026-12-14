@@ -2,20 +2,15 @@
 Exports the processed dataset for public release.
 Player names and report codes are replaced with anonymous IDs.
 '''
-import hashlib
 import os
 
-from common import HERE, load
-
-
-def anonymize(text, prefix):
-    ''' Replaces a name with prefix + the first 10 hex digits of its SHA-256 hash '''
-    return prefix + hashlib.sha256(text.encode()).hexdigest()[:10]
+from common import HERE, anonymize, load
 
 
 df = load()
 df["player"] = df["player"].map(lambda name: anonymize(name, "player_"))
 df["fight_key"] = df["fight_key"].map(lambda key: anonymize(key, "fight_"))
+df["raid_id"] = df["raid_id"].map(lambda key: anonymize(key, "raid_"))
 
 # Turn the sequence columns into space-separated strings so they fit in a CSV
 df["seq_labels"] = df["seq_labels"].map(lambda labels: " ".join(map(str, labels)))

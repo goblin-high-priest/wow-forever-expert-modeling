@@ -2,7 +2,9 @@
 Step 7: cross-class experiment -- a generic pipeline (no hand-written rules for any class)
 for data processing + modeling.
 
-1) discover: find the spell structure of each class automatically from the data
+0) split: before anything is learned from the data, split the fights. Onyxia is the unseen
+   boss (Test B); the other 5 bosses are split by player 70/15/15 into train/val/testA
+1) discover: find the spell structure of each class automatically, from the training fights only
    - Triggered "casts": appear within 50ms of another cast of the player > 60% of the time
    - Channeled spells: two casts of the same spell <= 900ms apart > 50% of the time
      (only the first tick of a channel counts as a decision)
@@ -12,10 +14,9 @@ for data processing + modeling.
      key buffs/debuffs: the 15 / 6 most common
 2) build: replay the events with this structure and reconstruct the state -> samples
    (the same kinds of features as the hand-written mage version)
-3) train: Onyxia is the unseen boss (Test B), the other 5 bosses are split by player 70/15/15;
-   train majority / Markov / logistic regression / LightGBM
+3) train: with the split from step 0, train majority / Markov / logistic regression / LightGBM
 
-Run: python3 step7_generic.py --cls warrior_fury --stage discover|build|train|all
+Run: python3 step7_generic.py --cls warrior_fury --stage split|discover|build|train|all
      (the mage uses --cls mage_arcane, with only the same 6 bosses, so the comparison is fair)
 '''
 import argparse
@@ -106,17 +107,53 @@ def find_decisions(casts, skip, has_begincast, channel):
     return decisions
 
 
+# 0. split
+
+def split_fights(cls, seed=0):
+    '''
+    Splits the fights of a class before anything else is learned from them.
+    Onyxia -> testB; the other bosses are split by player 70/15/15 into train/val/testA.
+    Output: dict {fight file name: split}, also saved to data/generic/<cls>/split.json
+    '''
+    path = os.path.join(out_dir(cls), "split.json")
+    if os.path.exists(path):
+        return json.load(open(path))
+
+    fight_info = {}  # fight file name -> (boss, player)
+    for f in raw_files(cls):
+        if readable(f):
+            meta = json.load(open(f))["meta"]
+            fight_info[os.path.basename(f)] = (meta["encounter"], meta["player"])
+
+    players = np.array(sorted({player for boss, player in fight_info.values() if boss != HELDOUT_BOSS}))
+    np.random.default_rng(seed).shuffle(players)
+    n = len(players)
+    split_of_player = {}
+    for i, player in enumerate(players):
+        if i < .7 * n:
+            split_of_player[player] = "train"
+        elif i < .85 * n:
+            split_of_player[player] = "val"
+        else:
+            split_of_player[player] = "testA"
+
+    split = {}
+    for name, (boss, player) in fight_info.items():
+        split[name] = "testB" if boss == HELDOUT_BOSS else split_of_player[player]
+    json.dump(split, open(path, "w"), indent=1, ensure_ascii=False)
+    return split
+
+
 # 1. discover
 
-def discover(cls, max_files=150):
+def discover(cls):
     '''
-    Finds the spell structure of a class from (up to max_files of) its fights
+    Finds the spell structure of a class from its training fights only
+    (no validation / test fight is used, so the labels and features do not leak test data)
     Output: the config dict, also saved to data/generic/<cls>/config.json
     '''
-    files = [f for f in raw_files(cls) if readable(f)]
-    rng = np.random.default_rng(0)
-    if len(files) > max_files:
-        files = list(rng.choice(files, max_files, replace=False))
+    split = split_fights(cls)
+    files = [f for f in raw_files(cls) if readable(f) and split.get(os.path.basename(f)) == "train"]
 
     n_cast = Counter()        # number of "cast" events per spell
     n_begincast = Counter()   # number of "begincast" events per spell
@@ -462,7 +499,7 @@ def build(cls, max_seconds=140):
 
 # 3. train
 
-def train(cls, seed=0):
+def train(cls):
     '''
     Splits the samples of a class, trains the 4 models and evaluates them on Test A / Test B
     Output: the results dict, also saved to data/generic/<cls>/results.json
@@ -478,20 +515,9 @@ def train(cls, seed=0):
     parts = [pd.read_pickle(p) for p in glob.glob(os.path.join(out_dir(cls), "fights", "*.pkl"))]
     df = pd.concat([p for p in parts if len(p)], ignore_index=True)
 
-    # Split: Onyxia -> testB; the other bosses by player 70/15/15
-    pool = df[df.encounter != HELDOUT_BOSS]
-    players = np.array(sorted(pool.player.unique()))
-    np.random.default_rng(seed).shuffle(players)
-    n = len(players)
-    split_of_player = {}
-    for i, player in enumerate(players):
-        if i < .7 * n:
-            split_of_player[player] = "train"
-        elif i < .85 * n:
-            split_of_player[player] = "val"
-        else:
-            split_of_player[player] = "testA"
-    df["split"] = np.where(df.encounter == HELDOUT_BOSS, "testB", df.player.map(split_of_player))
+    # Use the split made before discovery (step 0)
+    split = split_fights(cls)
+    df["split"] = df["fight_key"].map(lambda key: split[key + ".json"])
 
     meta = {"fight_key", "encounter", "player", "group", "dps", "label", "split", "prev1", "prev2", "prev3"}
     cols = [c for c in df.columns if c not in meta]
@@ -606,6 +632,10 @@ if __name__ == "__main__":
     parser.add_argument("--stage", default="all")
     parser.add_argument("--max-seconds", type=float, default=140)
     args = parser.parse_args()
+
+    if args.stage in ("split", "discover", "all"):
+        split = split_fights(args.cls)
+        print(f"Split: {dict(Counter(split.values()))}")
 
     if args.stage in ("discover", "all"):
         config = discover(args.cls)

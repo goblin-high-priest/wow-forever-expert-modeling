@@ -61,13 +61,13 @@
    ]
   },
   "testA: lgbm vs lgbm_rankw_b0.25": {
-   "lgbm_only_correct": 645,
-   "other_only_correct": 545,
-   "p": 0.004087557714132444,
-   "diff": 0.007014590347923681,
+   "lgbm_only_correct": 642,
+   "other_only_correct": 515,
+   "p": 0.00020915909260568418,
+   "diff": 0.008908529741863075,
    "ci": [
-    0.0024030045285892638,
-    0.012129890314353105
+    0.004472689255156268,
+    0.013484948233513695
    ]
   },
   "testA: lgbm vs lgbm_awr_b1.0": {
@@ -141,13 +141,13 @@
    ]
   },
   "testB: lgbm vs lgbm_rankw_b0.25": {
-   "lgbm_only_correct": 1021,
-   "other_only_correct": 847,
-   "p": 6.190387795753298e-05,
-   "diff": 0.009249906969326458,
+   "lgbm_only_correct": 1023,
+   "other_only_correct": 823,
+   "p": 3.552841842834739e-06,
+   "diff": 0.010632076976237309,
    "ci": [
-    0.0028638175811032504,
-    0.01540182741063848
+    0.00473934265380208,
+    0.016898639069039496
    ]
   },
   "testB: lgbm vs lgbm_awr_b1.0": {
@@ -257,5 +257,81 @@
   "Remove Curse": 0.6717557251908397,
   "OTHER": 0.1443661971830986
  },
- "distilled_tree_testA_top1": 0.5258838383838383
+ "distilled_tree_testA_top1": 0.5258838383838383,
+ "missile_barrage": {
+  "n": 1246,
+  "expert_chose_arcane_missiles": 0,
+  "rules_predicted_arcane_missiles": 1223,
+  "rules_correct": 21,
+  "rules_correct_by_label": {
+   "Arcane Explosion": 21
+  },
+  "expert_choices": {
+   "Arcane Blast": 373,
+   "Fire Blast": 415,
+   "Arcane Wrath": 141,
+   "Pyroblast": 148,
+   "Arcane Explosion": 54,
+   "Fireball": 36,
+   "Scorch": 7,
+   "Frostbolt": 1,
+   "Shoot": 6,
+   "Remove Curse": 34,
+   "OTHER": 31
+  }
+ },
+ "top_vs_mid_all_models": {
+  "Majority": {
+   "top": 0.28832894571894196,
+   "mid": 0.31517757604714125
+  },
+  "Hand-written rules": {
+   "top": 0.3467468973298232,
+   "mid": 0.3616817964644052
+  },
+  "Markov (prev 2)": {
+   "top": 0.4783753290710794,
+   "mid": 0.4355789138397834
+  },
+  "Logistic regression": {
+   "top": 0.5652500940203083,
+   "mid": 0.5322503583373148
+  },
+  "MLP (no sequence)": {
+   "top": 0.6263006142660148,
+   "mid": 0.5938843764930721
+  },
+  "GRU (+ last 20 actions)": {
+   "top": 0.6573899962391877,
+   "mid": 0.6220735785953178
+  },
+  "LightGBM": {
+   "top": 0.707408800300865,
+   "mid": 0.6665074056378404
+  },
+  "LightGBM, rank-weighted": {
+   "top": 0.7000125360411182,
+   "mid": 0.6556776556776557
+  },
+  "LightGBM + AWR": {
+   "top": 0.6927416321925536,
+   "mid": 0.654562828475872
+  }
+ },
+ "robustness": {
+  "testA": {
+   "removed_samples": 2024,
+   "removed_fights": 21,
+   "removed_players": 15,
+   "lgbm_top1_all": 0.6893939393939394,
+   "lgbm_top1_without_overlap": 0.69121975147155
+  },
+  "testB": {
+   "removed_samples": 2533,
+   "removed_fights": 11,
+   "removed_players": 11,
+   "lgbm_top1_all": 0.6552017436606241,
+   "lgbm_top1_without_overlap": 0.6548101732399557
+  }
+ }
 }

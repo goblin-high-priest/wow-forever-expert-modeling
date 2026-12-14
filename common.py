@@ -2,6 +2,7 @@
 Shared helpers for steps 5-7: load the samples, split the data, build features,
 and compute evaluation metrics.
 '''
+import hashlib
 import json
 import os
 
@@ -10,6 +11,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLES = os.path.join(HERE, "data", "processed", "samples.pkl")
+RELEASE = os.path.join(HERE, "release", "samples_anonymized.csv.gz")  # public anonymized copy
 RESULTS = os.path.join(HERE, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
@@ -18,7 +20,24 @@ LABELS = ["Arcane Missiles", "Arcane Blast", "Fire Blast", "Arcane Wrath", "Pyro
 K = len(LABELS)
 HELDOUT_BOSS = "Onyxia"  # Test B: a boss that is never used for training
 META = ["fight_key", "encounter", "encounter_id", "player", "group", "rank", "dps", "ts", "label",
-        "seq_labels", "seq_dt", "reward_5s", "split", "prev1", "prev2", "prev3"]
+        "seq_labels", "seq_dt", "reward_5s", "split", "prev1", "prev2", "prev3", "raid_id"]
+
+
+def anonymize(text, prefix):
+    ''' Replaces a name with prefix + the first 10 hex digits of its SHA-256 hash '''
+    return prefix + hashlib.sha256(text.encode()).hexdigest()[:10]
+
+
+def read_release():
+    '''
+    Reads the public anonymized CSV (used when data/processed/samples.pkl is not available)
+    Output: a DataFrame in the same format as samples.pkl (seq_dt is rounded to 0.01s in the CSV)
+    '''
+    df = pd.read_csv(RELEASE, low_memory=False)
+    df = df.drop(columns=["split", "dps_pct"], errors="ignore")
+    df["seq_labels"] = df["seq_labels"].fillna("").map(lambda text: [int(x) for x in str(text).split()])
+    df["seq_dt"] = df["seq_dt"].fillna("").map(lambda text: [float(x) for x in str(text).split()])
+    return df
 
 
 def load(seed=0):
@@ -28,7 +47,16 @@ def load(seed=0):
     Input: seed is only used the first time, when the player split is created
     Output: a DataFrame with two extra columns, "split" and "dps_pct"
     '''
-    df = pd.read_pickle(SAMPLES)
+    from_release = not os.path.exists(SAMPLES)
+    if from_release:
+        df = read_release()
+    else:
+        df = pd.read_pickle(SAMPLES)
+
+    # Raid fight ID ("<report code>_<fight ID>"): the same boss attempt is shared by all players in
+    # that raid. Only used for analysis, never as a feature.
+    if "raid_id" not in df.columns:
+        df["raid_id"] = df["fight_key"].map(lambda key: "_".join(key.split("_")[:2]))
     split_path = os.path.join(RESULTS, "split_players.json")
     pool = df[df["encounter"] != HELDOUT_BOSS]
 
@@ -47,13 +75,20 @@ def load(seed=0):
         json.dump(split_players, open(split_path, "w"), ensure_ascii=False, indent=1)
 
     split_of_player = {player: split for split, players in split_players.items() for player in players}
+    if from_release:
+        # The released CSV only has anonymized player IDs
+        split_of_player = {anonymize(player, "player_"): split for player, split in split_of_player.items()}
     df["split"] = np.where(
         df["encounter"] == HELDOUT_BOSS, "testB",
         df["player"].map(split_of_player).fillna("unused")
     )
 
-    # DPS percentile within each boss (0 = lowest, 1 = highest), used to learn more from top players
-    df["dps_pct"] = df.groupby("encounter")["dps"].rank(pct=True)
+    # DPS percentile within each boss (0 = lowest, 1 = highest), used as a training weight to learn
+    # more from top players. It is computed among the training rows only, so the test players do
+    # not affect the weights (it is NaN for the other splits).
+    is_train = df["split"] == "train"
+    df["dps_pct"] = np.nan
+    df.loc[is_train, "dps_pct"] = df[is_train].groupby("encounter")["dps"].rank(pct=True)
 
     return df
 

@@ -14,10 +14,10 @@ flags moments where a player's choice differs from what a strong player would mo
 | Hand-written priority rules | 0.353 / 0.659 | 0.281 / 0.550 |
 | Markov (previous 2 spells) | 0.460 / 0.849 | 0.447 / 0.816 |
 | Logistic regression | 0.551 / 0.887 | 0.535 / 0.857 |
-| MLP (state only) | 0.612 / 0.923 | 0.559 / 0.885 |
+| MLP (current state + previous 3 spells) | 0.612 / 0.923 | 0.559 / 0.885 |
 | GRU (state + last 20 spells) | 0.642 / 0.933 | 0.607 / 0.901 |
 | **LightGBM** | **0.689 / 0.952** | **0.655 / 0.916** |
-| LightGBM, DPS-rank-weighted | 0.682 / 0.949 | 0.646 / 0.913 |
+| LightGBM, DPS-rank-weighted | 0.680 / 0.949 | 0.645 / 0.913 |
 | LightGBM + offline AWR weights | 0.676 / 0.945 | 0.646 / 0.911 |
 
 LightGBM is significantly better than every other model on both test sets (player-level paired bootstrap 95% CIs
@@ -28,17 +28,17 @@ exclude 0; exact McNemar p < 0.005). Full numbers: `results/metrics.json`, `resu
 
 | Class (spec) | Samples | LightGBM Test A top-1 [95% CI] | Test A top-3 | Test B top-1 |
 |---|---|---|---|---|
-| Retribution Paladin | 52,430 | 0.837 [0.817, 0.858] | 0.971 | 0.771 |
-| Subtlety Rogue | 68,239 | 0.770 [0.755, 0.785] | 0.970 | 0.724 |
-| Marksmanship Hunter | 44,484 | 0.767 [0.739, 0.793] | 0.957 | 0.684 |
-| Fury Warrior | 77,063 | 0.751 [0.737, 0.767] | 0.933 | 0.698 |
-| Enhancement Shaman | 50,053 | 0.743 [0.721, 0.763] | 0.935 | 0.680 |
-| Shadow Priest | 55,755 | 0.730 [0.711, 0.752] | 0.970 | 0.689 |
-| Arcane Mage | 57,214 | 0.730 [0.705, 0.752] | 0.958 | 0.651 |
-| Balance Druid | 61,089 | 0.666 [0.647, 0.688] | 0.935 | 0.601 |
-| Affliction Warlock | 47,243 | 0.638 [0.607, 0.673] | 0.888 | 0.606 |
+| Retribution Paladin | 42,095 | 0.818 [0.793, 0.843] | 0.970 | 0.759 |
+| Subtlety Rogue | 68,081 | 0.777 [0.760, 0.791] | 0.970 | 0.726 |
+| Marksmanship Hunter | 44,457 | 0.766 [0.734, 0.791] | 0.962 | 0.685 |
+| Fury Warrior | 76,971 | 0.750 [0.735, 0.766] | 0.935 | 0.700 |
+| Enhancement Shaman | 49,802 | 0.738 [0.720, 0.757] | 0.933 | 0.689 |
+| Shadow Priest | 55,623 | 0.732 [0.713, 0.753] | 0.969 | 0.691 |
+| Arcane Mage | 57,027 | 0.730 [0.706, 0.754] | 0.959 | 0.660 |
+| Balance Druid | 61,187 | 0.667 [0.647, 0.688] | 0.938 | 0.596 |
+| Affliction Warlock | 47,047 | 0.639 [0.608, 0.672] | 0.889 | 0.606 |
 
-LightGBM is the best model for every class (4,836 fights, about 520k decisions in total). Full numbers: `results/cross_class.csv`; figure: `results/figures/cross_class.png`.
+LightGBM is the best model for every class (4,284 fights, 502,290 decisions). Each class's fights are split first, and the ability structure is discovered from the training fights only. Full numbers: `results/cross_class.csv`; figure: `results/figures/cross_class.png`.
 
 ## Pipeline
 
@@ -50,7 +50,7 @@ LightGBM is the best model for every class (4,836 fights, about 520k decisions i
 | 4 | `step4_build_dataset.py` | Replay each fight's event stream and reconstruct the state at every decision moment → 118k labeled samples |
 | 5 | `step5_baselines.py`, `step5_lgbm.py`, `step5_awr.py`, `step5_nn.py` | Baselines, logistic regression, LightGBM (plain / rank-weighted), offline AWR, MLP and GRU |
 | 6 | `step6_ablation.py`, `step6_analysis.py` | Feature-group ablations, hyper-parameters, significance tests, per-situation accuracy, distilled rules, figures |
-| 7 | `step3_all_classes.py`, `step7_generic.py`, `step7_summary.py` | Download eight more classes, then a class-agnostic pipeline: discover each class's ability structure from the data, build samples, train and compare (cross-class table and figure) |
+| 7 | `step3_all_classes.py`, `step7_generic.py`, `step7_summary.py` | Download eight more classes, then a class-agnostic pipeline: split the fights, discover each class's ability structure from the training fights, build samples, train and compare (cross-class table and figure) |
 | – | `export_dataset.py` | Export the anonymized processed dataset in `release/` |
 
 `common.py` holds the train/val/test split, feature construction and metrics.
@@ -63,7 +63,8 @@ pip install -r requirements.txt
 python3 step3_download.py            # ~7 h because of the 1000 points/hour API limit
 python3 step4_build_dataset.py && python3 step4_build_dataset.py --merge
 python3 step5_baselines.py && python3 step5_lgbm.py --weight none
-python3 step5_lgbm.py --weight rank --beta 0.25 && python3 step5_awr.py --beta 1.0
+python3 step5_lgbm.py --weight rank --beta 0.25 && python3 step5_lgbm.py --weight rank --beta 0.1
+python3 step5_awr.py --beta 1.0
 python3 step5_nn.py --model gru --epochs 40 && python3 step5_nn.py --model gru --eval
 python3 step5_nn.py --model mlp --epochs 40 && python3 step5_nn.py --model mlp --eval
 python3 step6_ablation.py && python3 step6_analysis.py
@@ -77,4 +78,6 @@ python3 step7_summary.py
 ```
 
 Raw API downloads are not redistributed (see `DATA_CARD.md`); the anonymized processed dataset is in
-`release/samples_anonymized.csv.gz`.
+`release/samples_anonymized.csv.gz`. Without the raw data you can start from step 5: when
+`data/processed/samples.pkl` does not exist, `common.load()` reads the released CSV instead and uses the same
+player split (LightGBM results are identical; `seq_dt` is rounded to 0.01 s in the CSV).
